@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dana &amp; The Monsters</title>
+<meta name="claude:search" content="Draft personal website for Dana and The Monsters, a singer-songwriter and music scientist. Visitors scroll through parallax photo bands of live shows to find a photo gallery sorted by show, songs with Bandcamp players, shows, science, climbing and other projects, a bio and a mailing list. Deep ink blue and bone white with a neon pink accent, big serif titles, like a band site crossed with a personal portfolio.">
+<meta name="description" content="Dana & The Monsters: singer-songwriter, scientist and climber.">
+<link rel="icon" href="img/ds.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--ink-blue:#13127a;--coral:#e57ee3;
+--bg:light-dark(#f6f3ee,#0e0d2e);--ink:light-dark(#17163a,#f1eee8);--card:light-dark(#fff,#1a1948);--muted:light-dark(#5d5b78,#b9b6d4);--line:light-dark(#e2ddd4,#2c2a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5.5vw,52px);margin-bottom:20px}
+h3{font-size:24px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:fixed;inset:0 0 auto;z-index:10;color:#fff;transition:background .3s}
+nav.solid{background:var(--ink-blue)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav .logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:22px "DM Serif Display",serif;white-space:nowrap}
+nav .logo img{width:34px;height:34px;border-radius:6px}
+nav .links{display:flex;gap:20px;overflow-x:auto}
+nav .links a{text-decoration:none;font-weight:500;padding:10px 0;flex:none}
+nav .links a:hover,nav .links a:focus-visible{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:760px){nav .links{display:none}}
+/* parallax bands */
+.px{position:relative;overflow:hidden;color:#fff;isolation:isolate}
+.px .bg{position:absolute;left:0;right:0;top:-20%;height:140%;background-size:cover;background-position:center;z-index:-2;will-change:transform}
+.px::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(14 13 46/.35),rgb(14 13 46/.75))}
+.hero{min-height:100svh;display:flex;align-items:flex-end}
+.hero .wrap{padding-top:120px;padding-bottom:clamp(48px,10vh,110px);width:100%}
+.hero h1{font-size:clamp(56px,10vw,128px);max-width:10ch}
+.hero p{font-size:clamp(18px,2.2vw,22px);max-width:36ch;margin:18px 0 30px}
+.pill{display:inline-block;background:var(--coral);color:#17163a;font-weight:600;padding:6px 14px;border-radius:99px;margin-bottom:20px}
+.band{min-height:62vh;display:grid;place-items:center;text-align:center}
+.band blockquote{margin:0;font:clamp(30px,4.6vw,56px)/1.1 "DM Serif Display",serif;max-width:20ch;padding:80px 16px}
+.band cite{display:block;font:500 16px "Work Sans",sans-serif;margin-top:18px;opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font:600 16px "Work Sans",sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+.btn.fill{background:var(--coral);border-color:var(--coral);color:#17163a}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+section.plain{padding:88px 0}
+section.alt{background:var(--card)}
+.lead{font-size:19px;max-width:60ch;color:var(--muted);margin:0 0 32px}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.tracks{display:grid;gap:12px}
+.track{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.num{width:52px;height:52px;border-radius:50%;background:var(--ink-blue);color:#fff;display:grid;place-items:center;font:24px "DM Serif Display",serif}
+.status{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.status.done{background:var(--coral);border-color:var(--coral);color:#17163a}
+.bar{height:8px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}
+.songs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.songs a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font:24px "DM Serif Display",serif}
+.songs a span{font:500 15px "Work Sans",sans-serif;color:var(--muted);align-self:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips .btn{min-height:44px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card{background:var(--bg);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none}
+section.plain:not(.alt) .card{background:var(--card)}
+.card img{aspect-ratio:3/2;object-fit:cover;width:100%;background:#fff}
+.card .t{padding:18px 20px 22px}.card p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.card .k{font-size:13px;font-weight:600;color:var(--coral)}
+.climb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.climb img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:16px}
+.about img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.signup form{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;max-width:560px}
+.signup input{flex:1 1 240px;min-height:50px;border-radius:99px;border:0;padding:0 20px;font:16px "Work Sans",sans-serif}
+.signup p{max-width:48ch;font-size:19px}
+footer{background:var(--ink-blue);color:#fff;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+footer b{font:400 22px "DM Serif Display",serif;margin-right:auto}
+footer a{text-decoration:none;font-weight:500}
+footer a:hover{text-decoration:underline}
+.albums{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.albums button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:none;color:inherit;font:600 15px "Work Sans",sans-serif;cursor:pointer}
+.albums button small{font-weight:500;color:var(--muted);margin-left:6px}
+.albums button[aria-pressed=true]{background:var(--ink-blue);border-color:var(--ink-blue);color:#fff}.albums button[aria-pressed=true] small{color:#cfd0ff}
+.gal{columns:3 260px;column-gap:14px}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--line);break-inside:avoid}
+.gal .cap{display:block;padding:10px 14px 12px;text-align:start;font:15px/1.4 "Work Sans",sans-serif;color:var(--ink);background:var(--bg)}
+.gal img{width:100%;height:auto;transition:transform .3s}.gal button:hover img{transform:scale(1.03)}
+.gal button:focus-visible,.albums button:focus-visible,dialog button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+dialog{border:0;padding:0;background:rgb(10 10 30/.94);color:#fff;width:100vw;height:100vh;max-width:none;max-height:none}
+dialog::backdrop{background:rgb(10 10 30/.9)}
+dialog figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;padding:56px 16px 16px}
+dialog img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+dialog figcaption{padding-top:12px;font-size:15px;opacity:.85}
+dialog .x,dialog .nv{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;font-size:24px;cursor:pointer}
+dialog .x{top:12px;right:12px}dialog .nv{top:50%;transform:translateY(-50%)}dialog .pv{left:12px}dialog .nx{right:12px}
+.banner{background:#0b0010;padding-top:64px}.banner img{width:100%;max-width:1400px;margin:0 auto;height:auto}
+.bc{display:grid;gap:16px;margin-top:28px}
+.bc iframe{border:0;width:100%;height:120px;border-radius:12px}
+.bcard{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
+.bcard b{font:400 22px "DM Serif Display",serif}.bcard span{color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.px .bg{transform:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+<a class="logo" href="#top">Dana &amp; The Monsters</a>
+<div class="links"><a href="#music">Music</a><a href="#shows">Shows</a><a href="#photos">Photos</a><a href="#science">Science</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#connect">Connect</a></div>
+</div></nav>
+
+<div class="banner"><img src="img/banner.png" alt="Dana &amp; The Monsters in pink neon lettering, beside a photo of the band on stage with double bass, acoustic guitar and electric guitar"></div>
+<header class="px hero" id="top"><div class="bg" data-speed=".35" style="background-image:url(img/stage.jpg)"></div>
+<div class="wrap">
+<h1>Dana &amp; The Monsters</h1>
+<p>Singer-songwriter, scientist and climber. Jazz, blues and folk, with the occasional mouth trumpet.</p>
+<div class="btns"><a class="btn fill" href="#connect">Join the mailing list</a><a class="btn" href="#music">Listen</a></div>
+</div></header>
+
+<div class="px band"><div class="bg" data-speed=".3" style="background-image:url(img/skyline.jpg)"></div>
+<blockquote>Music, neuroscience and fitness, used to bring people together.<cite>From Dana's bio</cite></blockquote></div>
+
+<section class="plain alt" id="music"><div class="wrap two">
+<div>
+<h2>Music</h2>
+<p class="lead">Songs from the first chapter of Dana &amp; The Monsters.</p>
+<ul class="songs" id="songs"></ul>
+</div>
+<div>
+<h3>Listen on Bandcamp</h3>
+<div class="bc" id="bc"></div>
+<h3 style="margin-top:32px">More places to listen</h3>
+<div class="chips" id="listen"></div>
+</div>
+</div></section>
+
+<section class="plain" id="shows"><div class="wrap two">
+<div>
+<h2>Shows</h2>
+<p class="lead">No dates announced yet, but the Monsters are getting ready to play again. Track the band on Bandsintown or join the mailing list to hear about the first gig.</p>
+<div class="btns"><a class="btn fill" href="https://www.bandsintown.com/a/11886490-dana-and-the-monsters-under-the-bed">Track on Bandsintown</a><a class="btn" href="#connect">Get gig alerts</a></div>
+</div>
+<img src="img/stage.jpg" alt="Dana singing with an acoustic guitar beside a bass player on stage" style="border-radius:20px;aspect-ratio:5/3;object-fit:cover;width:100%">
+</div></section>
+
+<div class="px band"><div class="bg" data-speed=".3" style="background-image:url(img/froen2024/012.jpg)"></div>
+<blockquote>Back on stage.<cite>Fr&oslash;en Sommerfest, 2024</cite></blockquote></div>
+
+<section class="plain alt" id="photos"><div class="wrap">
+<h2>Photos</h2>
+<p class="lead">Pick a show to see its photos. Click any photo to view it full size.</p>
+<div class="albums" id="albums" role="group" aria-label="Choose a show"></div>
+<div class="gal" id="gal"></div>
+</div></section>
+<dialog id="lb" aria-label="Photo viewer"><button class="x" id="lbx" aria-label="Close">&times;</button><button class="nv pv" id="lbp" aria-label="Previous photo">&#8249;</button><button class="nv nx" id="lbn" aria-label="Next photo">&#8250;</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure></dialog>
+
+<div class="px band"><div class="bg" data-speed=".3" style="background-image:url(img/climb2.jpg)"></div>
+<blockquote>Nature inspires the songs.<cite>From "Creativity and Climbing", 2020</cite></blockquote></div>
+
+<section class="plain alt" id="science"><div class="wrap">
+<h2>Science</h2>
+<p class="lead">Combining passions for music, exercise and neuroscience to improve learning and health.</p>
+<div class="cards" id="sci"></div>
+</div></section>
+
+<section class="plain" id="projects"><div class="wrap">
+<h2>Other projects</h2>
+<p class="lead">Climbing, writing and whatever comes next.</p>
+<div class="cards" id="proj"></div>
+<div class="climb"><img src="img/climb1.jpg" alt="Dana bouldering under an overhang"><img src="img/climb3.jpg" alt="Dana climbing a granite boulder"><img src="img/climb2.jpg" alt="Dana lead climbing a rock face"></div>
+</div></section>
+
+<section class="plain alt" id="about"><div class="wrap two about">
+<div>
+<h2>About</h2>
+<p>Dana Swarbrick is a singer-songwriter originally from a small town outside of Ottawa, ON. She started her band Dana &amp; The Monsters Under the Bed while studying Psychology, Neuroscience, and Behaviour with a specialization in Music Cognition at McMaster University in Hamilton, ON. She continued performing with bandmate Ethan Tilbury in Toronto while completing a Master of Science in Rehabilitation Sciences at the University of Toronto.</p>
+<p>Dana's eclectic style combines influences from jazz, blues, and folk. Her voice is reminiscent of Norah Jones and she consistently wows audiences with her mouth trumpet. Her goal is to use her passions for music, neuroscience, and fitness to engage communities and improve learning, health, and wellbeing.</p>
+<p class="note">Bio carried over from the old site (2022). Update the last line about where Dana is now.</p>
+</div>
+<img src="img/lab.jpg" alt="Dana at a keyboard in a research lab">
+</div></section>
+
+<section class="px signup" id="connect"><div class="bg" data-speed=".3" style="background-image:url(img/skyline.jpg)"></div>
+<div class="wrap" style="padding-top:100px;padding-bottom:100px">
+<h2>Stay connected</h2>
+<p>Updates on music, shows and science. One email when a song drops or a show is booked.</p>
+<form id="f"><input id="em" type="email" required placeholder="you@example.com" autocomplete="email" aria-label="Email address"><button class="btn fill" type="submit">Sign me up</button></form>
+<p id="msg" aria-live="polite" style="font-size:16px"></p>
+</div></section>
+
+<footer><div class="wrap"><b>Dana &amp; The Monsters</b><span id="social" style="display:flex;flex-wrap:wrap;gap:18px"></span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const songs=[["Waterfall","Inspired by Sherman Falls, Hamilton","https://danaswarbrick.com/music/waterfall/"],["Take Me Back to the Forest","Inspired by a west coast bike tour","https://danaswarbrick.com/music/take-me-back-to-the-forest/"],["Touch the Sky","On Spotify","#music"]];
+$('songs').innerHTML=songs.map(([t,d,u])=>`<li><a href="${esc(u)}">${esc(t)}<span>${esc(d)}</span></a></li>`).join('');
+const listen=[["SoundCloud","https://soundcloud.com/dswarb-1"],["YouTube","https://www.youtube.com/watch?v=Bl7ZkipThE4"],["Spotify","#music"],["Bandcamp","https://danaandthemonsters.bandcamp.com"]];
+$('listen').innerHTML=listen.map(([n,u])=>`<a class="btn" href="${esc(u)}">${esc(n)}</a>`).join('');
+const sci=[["img/paper.jpg","Publication","How Live Music Moves Us","Head movement differences in audiences to live versus recorded music. Frontiers in Psychology, 2019.","https://www.frontiersin.org/articles/10.3389/fpsyg.2018.02682/full"],["img/lab.jpg","Feature","Rehabilitation Sciences Institute","A University of Toronto feature on Dana's graduate research.","http://www.glse.utoronto.ca/dana-swarbrick-rehabilitation-sciences-institute"],["img/guitar.jpg","Profile","Research and CV","PhD research at the University of Oslo. Full profile on LinkedIn.","https://www.linkedin.com/in/dana-swarbrick/"]];
+$('sci').innerHTML=sci.map(([i,k,t,d,u])=>`<a class="card" href="${esc(u)}"><img src="${esc(i)}" alt="" loading="lazy"><div class="t"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a>`).join('');
+const proj=[["img/climb1.jpg","Climbing","On the rock","Bouldering and sport climbing around Oslo, Lofoten and beyond.","https://www.instagram.com/dana.and.monsters/"],["img/climb2.jpg","Blog","Creativity and Climbing","How nature keeps turning into songs.","https://danaswarbrick.com/creativity-and-climbing/"],["img/skyline.jpg","Blog","RITPART recap","Notes from an international research collaboration across Oslo, Berkeley, Toyohashi and McGill.","https://danaswarbrick.com/ritpart-recap-pt-1/"]];
+$('proj').innerHTML=proj.map(([i,k,t,d,u])=>`<a class="card" href="${esc(u)}"><img src="${esc(i)}" alt="" loading="lazy"><div class="t"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a>`).join('');
+const social=[["Instagram","https://www.instagram.com/dana.and.monsters/"],["SoundCloud","https://soundcloud.com/dswarb-1"],["Bandcamp","https://danaandthemonsters.bandcamp.com"],["Facebook","https://www.facebook.com/danaswarbrickmusic"],["Twitter","https://twitter.com/DanaSwarbrick"],["LinkedIn","https://www.linkedin.com/in/dana-swarbrick/"]];
+$('social').innerHTML=social.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join('');
+const bc=[["No Love Left","Dana & The Monsters","807456716","https://danaandthemonsters.bandcamp.com/track/no-love-left"],["Ra\u00edces","Dana & Los Monstruos ft. Matt Sellick and Poet Mila Gonzalez \u00b7 Sep 2026","3487998238","https://danaandthemonsters.bandcamp.com/track/ra-ces"]];
+const framed=window.top!==window.self;
+$('bc').innerHTML=bc.map(([t,by,id,u])=>framed
+ ?`<a class="bcard" href="${esc(u)}"><span><b>${esc(t)}</b><br>${esc(by)}</span><span class="btn">Play on Bandcamp</span></a>`
+ :`<iframe title="${esc(t)} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/track=${id}/size=large/bgcol=ffffff/linkcol=e57ee3/tracklist=false/artwork=small/transparent=true/" seamless loading="lazy"></iframe>`).join('');
+const albums=[
+ {name:"Fr\u00f8en Sommerfest 2024",date:"2024",dir:"img/froen2024/",photos:["012","019","018","020","021","028","029","030","031","032","026","013","014","015"]},
+ {name:"Toronto open mic competition",date:"4 March 2018",dir:"img/toronto2018/",photos:["openmic"],caps:{openmic:"Dana was a semi-finalist in the 2018 Toronto Open Mic Competition"}},
+ {name:"Earlier shows",date:"Before 2022",dir:"img/",photos:["stage","skyline","guitar"]}];
+let cur=0,idx=0;
+const drawAlbums=()=>{$('albums').innerHTML=albums.map((a,i)=>`<button type="button" aria-pressed="${i==cur}" data-i="${i}">${esc(a.name)}<small>${esc(a.date)} &middot; ${a.photos.length}</small></button>`).join('');
+ const a=albums[cur];$('gal').innerHTML=a.photos.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Open photo ${i+1} of ${a.photos.length}"><img src="${esc(a.dir+f+(a.dir.includes('froen')?'-t':''))}.jpg" alt="${esc(a.name)}, photo ${i+1}" loading="lazy">${a.caps&&a.caps[f]?`<span class="cap">${esc(a.caps[f])}</span>`:''}</button>`).join('');};
+$('albums').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;try{localStorage.setItem('album',cur)}catch(_){};drawAlbums();});
+const lb=$('lb'),show=()=>{const a=albums[cur];$('lbi').src=a.dir+a.photos[idx]+'.jpg';$('lbi').alt=`${a.name}, photo ${idx+1}`;const cp=a.caps&&a.caps[a.photos[idx]];$('lbc').textContent=(cp?cp+' \u00b7 ':'')+`${a.name} \u00b7 ${idx+1} of ${a.photos.length}`;};
+const step=d=>{const n=albums[cur].photos.length;idx=(idx+d+n)%n;show();};
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idx=+b.dataset.i;show();lb.showModal();});
+$('lbx').onclick=()=>lb.close();$('lbp').onclick=()=>step(-1);$('lbn').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close();});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)});
+drawAlbums();
+$('f').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent="Thanks! (Draft only: nothing was sent. On the live site this connects to your mailing list service.)";});
+const nav=$('nav'),bgs=[...document.querySelectorAll('.px .bg')];
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let ticking=false;
+const update=()=>{ticking=false;const vh=innerHeight;nav.classList.toggle('solid',scrollY>40);
+ if(still.matches)return;
+ for(const b of bgs){const r=b.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+  const off=(r.top+r.height/2-vh/2)*-(+b.dataset.speed);b.style.transform=`translate3d(0,${off.toFixed(1)}px,0)`;}};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',update);update();
+}
+</script>
+</body>
+</html>
