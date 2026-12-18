@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dana &amp; The Monsters</title>
-<meta name="claude:search" content="Draft personal website for Dana and The Monsters, a singer-songwriter and music scientist. Visitors scroll through parallax photo bands of live shows to find a photo gallery sorted by show, songs with Bandcamp players, shows, science, climbing and other projects, a bio and a mailing list. Deep ink blue and bone white with a neon pink accent, big serif titles, like a band site crossed with a personal portfolio.">
+<meta name="claude:search" content="Draft personal website for Dana and The Monsters, a singer-songwriter and music scientist. Visitors scroll through parallax photo bands of live shows to find a photo gallery sorted by show, songs with Bandcamp players, shows, science, climbing and other projects, a resources section with youth music technology workshop materials, a bio and a mailing list. Deep ink blue and bone white with a neon pink accent, big serif titles, like a band site crossed with a personal portfolio.">
 <meta name="description" content="Dana & The Monsters: singer-songwriter, scientist and climber.">
 <link rel="icon" href="img/ds.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Oswald:wght@700&family=Permanent+Marker&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --ink-blue:#130a3d;--coral:#e57ee3;
@@ -103,13 +103,19 @@ dialog .x{top:12px;right:12px}dialog .nv{top:50%;transform:translateY(-50%)}dial
 .bc iframe{border:0;width:100%;height:120px;border-radius:12px}
 .bcard{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
 .bcard b{font:400 22px "DM Serif Display",serif}.bcard span{color:var(--muted);font-size:14px}
+.mty{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:center;background:#0b0711;color:#f4f1fa;border-radius:24px;padding:clamp(20px,4vw,40px);text-decoration:none;background-image:radial-gradient(ellipse at 90% 20%,rgb(122 45 240/.5),transparent 60%)}
+@media(max-width:700px){.mty{grid-template-columns:minmax(0,1fr)}}
+.mty img{border-radius:12px;width:100%}
+.mty h3{font:700 clamp(40px,6vw,64px)/.9 Oswald,sans-serif;margin:0}.mty h3 i{display:block;font:clamp(40px,6vw,60px) "Permanent Marker",cursive;color:#d7f21c;transform:rotate(-4deg);margin:2px 0 10px}
+.mty .tg{display:inline-block;background:#f4f1ea;color:#111;font:700 18px Oswald,sans-serif;padding:4px 12px;transform:rotate(-1.5deg)}
+.mty p{color:#cfc4e0;max-width:48ch}.mty .go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;border:2px solid #d7f21c;color:#d7f21c;font-weight:600}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.px .bg{transform:none!important}}
 </style>
 </head>
 <body>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top">Dana &amp; The Monsters</a>
-<div class="links"><a href="#music">Music</a><a href="#shows">Shows</a><a href="#photos">Photos</a><a href="#science">Science</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#connect">Connect</a></div>
+<div class="links"><a href="#music">Music</a><a href="#shows">Shows</a><a href="#photos">Photos</a><a href="#science">Science</a><a href="#resources">Resources</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#connect">Connect</a></div>
 </div></nav>
 
 <div class="banner"><img src="img/banner.png" alt="Dana &amp; The Monsters in pink neon lettering, beside a photo of the band on stage with double bass, acoustic guitar and electric guitar"></div>
@@ -164,6 +170,12 @@ dialog .x{top:12px;right:12px}dialog .nv{top:50%;transform:translateY(-50%)}dial
 <h2>Science</h2>
 <p class="lead">Combining passions for music, exercise and neuroscience to improve learning and health.</p>
 <div class="cards" id="sci"></div>
+</div></section>
+
+<section class="plain" id="resources"><div class="wrap">
+<h2>Resources</h2>
+<p class="lead">Free materials from the workshops and projects Dana runs.</p>
+<a class="mty" href="muteyo.html"><img src="img/muteyo/poster-t.jpg" alt="MuTeYo Club poster" loading="lazy"><div><h3>MuTeYo<i>Club</i></h3><span class="tg">MUSIC TECHNOLOGY FOR YOUTH</span><p>Slides, guides and a single release planner from the 2026 monthly workshops at Musica, University of Jyv&auml;skyl&auml;: AI tools in music, music production, and releasing your own single.</p><span class="go">See the workshop materials &rarr;</span></div></a>
 </div></section>
 
 <section class="plain" id="projects"><div class="wrap">
