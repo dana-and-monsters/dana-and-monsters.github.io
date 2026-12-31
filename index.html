@@ -186,7 +186,7 @@ dialog .x{top:12px;right:12px}dialog .nv{top:50%;transform:translateY(-50%)}dial
 
 <section class="plain" id="projects"><div class="wrap">
 <h2>Other projects</h2>
-<p class="lead">Climbing, writing and whatever comes next.</p>
+<p class="lead">Climbing and whatever comes next.</p>
 <div class="cards" id="proj"></div>
 <div class="climb"><img src="img/climb1.jpg" alt="Dana bouldering under an overhang"><img src="img/climb3.jpg" alt="Dana climbing a granite boulder"><img src="img/climb2.jpg" alt="Dana lead climbing a rock face"></div>
 </div></section>
@@ -224,7 +224,7 @@ const pls=[["PLeQZz1dX1u1UifYwSP84z_nSHl-CwVxzo","Live at Popsenteret","Livestre
 $('pls').innerHTML=pls.map(([id,t,d])=>`<a class="pl" href="https://www.youtube.com/playlist?list=${id}"><span class="ic">&#9654;</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="go" aria-hidden="true">&rarr;</span></a>`).join('');
 const sci=[["img/paper.jpg","Publication","How Live Music Moves Us","Head movement differences in audiences to live versus recorded music. Frontiers in Psychology, 2019.","https://www.frontiersin.org/articles/10.3389/fpsyg.2018.02682/full"],["img/lab.jpg","Feature","Rehabilitation Sciences Institute","A University of Toronto feature on Dana's graduate research.","http://www.glse.utoronto.ca/dana-swarbrick-rehabilitation-sciences-institute"],["img/guitar.jpg","Profile","Research and CV","PhD research at the University of Oslo. Full profile on LinkedIn.","https://www.linkedin.com/in/dana-swarbrick/"]];
 $('sci').innerHTML=sci.map(([i,k,t,d,u])=>`<a class="card" href="${esc(u)}"><img src="${esc(i)}" alt="" loading="lazy"><div class="t"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a>`).join('');
-const proj=[["img/climb1.jpg","Climbing","On the rock","Bouldering and sport climbing around Oslo, Lofoten and beyond.","https://www.instagram.com/dana.and.monsters/"],["img/climb2.jpg","Blog","Creativity and Climbing","How nature keeps turning into songs.","https://danaswarbrick.com/creativity-and-climbing/"],["img/skyline.jpg","Blog","RITPART recap","Notes from an international research collaboration across Oslo, Berkeley, Toyohashi and McGill.","https://danaswarbrick.com/ritpart-recap-pt-1/"]];
+const proj=[["img/climb1.jpg","Climbing","On the rock","Bouldering and sport climbing around Oslo, Lofoten and beyond.","https://www.instagram.com/dana.and.monsters/"]];
 $('proj').innerHTML=proj.map(([i,k,t,d,u])=>`<a class="card" href="${esc(u)}"><img src="${esc(i)}" alt="" loading="lazy"><div class="t"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a>`).join('');
 const social=[["Instagram","https://www.instagram.com/dana.and.monsters/"],["SoundCloud","https://soundcloud.com/dana_and_monsters"],["YouTube","https://www.youtube.com/@dana.and.monsters"],["Spotify","https://open.spotify.com/artist/0JBfth1635evcQtRSR9KFK"],["Bandcamp","https://danaandthemonsters.bandcamp.com"],["Facebook","https://www.facebook.com/danaswarbrickmusic"],["Twitter","https://twitter.com/DanaSwarbrick"],["LinkedIn","https://www.linkedin.com/in/dana-swarbrick/"]];
 $('social').innerHTML=social.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join('');
