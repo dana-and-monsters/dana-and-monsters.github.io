@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dana &amp; The Monsters</title>
-<meta name="claude:search" content="Draft personal website for Dana and The Monsters, a singer-songwriter and music scientist. Visitors scroll through parallax photo bands of live shows to find a photo gallery sorted by show, songs with Bandcamp players, shows, science, climbing and other projects, a bio and a mailing list. Deep ink blue and bone white with a neon pink accent, big serif titles, like a band site crossed with a personal portfolio.">
+<meta name="claude:search" content="Draft personal website for Dana and The Monsters, a singer-songwriter and music scientist. Visitors scroll through parallax photo bands of live shows to find music videos, a photo gallery sorted by show, songs with Bandcamp players, shows, science, climbing and other projects, a bio and a mailing list. Deep ink blue and bone white with a neon pink accent, big serif titles, like a band site crossed with a personal portfolio.">
 <meta name="description" content="Dana & The Monsters: singer-songwriter, scientist and climber.">
 <link rel="icon" href="img/ds.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,13 +103,25 @@ dialog .x{top:12px;right:12px}dialog .nv{top:50%;transform:translateY(-50%)}dial
 .bc iframe{border:0;width:100%;height:120px;border-radius:12px}
 .bcard{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
 .bcard b{font:400 22px "DM Serif Display",serif}.bcard span{color:var(--muted);font-size:14px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.vids{grid-template-columns:minmax(0,1fr)}}
+.vid .fr{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b0010}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .fr a{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(135deg,#130a3d,#3a1460)}
+.vid .fr a span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--coral);color:#17163a;font-size:28px;margin-bottom:8px}
+.vid h3{margin:14px 0 4px}.vid p{margin:0;color:var(--muted);font-size:15px}
+.pls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+@media(max-width:760px){.pls{grid-template-columns:minmax(0,1fr)}}
+.pl{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.pl .ic{flex:none;width:48px;height:48px;border-radius:12px;background:var(--ink-blue);color:var(--coral);display:grid;place-items:center;font-size:20px}
+.pl b{font:400 22px "DM Serif Display",serif;display:block}.pl small{color:var(--muted);font-size:14px}.pl .go{margin-left:auto;color:var(--coral);font-size:22px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.px .bg{transform:none!important}}
 </style>
 </head>
 <body>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top">Dana &amp; The Monsters</a>
-<div class="links"><a href="#music">Music</a><a href="#shows">Shows</a><a href="#photos">Photos</a><a href="#science">Science</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#connect">Connect</a></div>
+<div class="links"><a href="#music">Music</a><a href="#videos">Videos</a><a href="#shows">Shows</a><a href="#photos">Photos</a><a href="#science">Science</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#connect">Connect</a></div>
 </div></nav>
 
 <div class="banner"><img src="img/banner.png" alt="Dana &amp; The Monsters in pink neon lettering, beside a photo of the band on stage with double bass, acoustic guitar and electric guitar"></div>
@@ -137,7 +149,13 @@ dialog .x{top:12px;right:12px}dialog .nv{top:50%;transform:translateY(-50%)}dial
 </div>
 </div></section>
 
-<section class="plain" id="shows"><div class="wrap two">
+<section class="plain" id="videos"><div class="wrap">
+<h2>Videos</h2>
+<div class="vids" id="vids"></div>
+<div class="pls" id="pls"></div>
+</div></section>
+
+<section class="plain alt" id="shows"><div class="wrap two">
 <div>
 <h2>Shows</h2>
 <p class="lead">No dates announced yet, but the Monsters are getting ready to play again. Track the band on Bandsintown or join the mailing list to hear about the first gig.</p>
@@ -200,6 +218,10 @@ const songs=[["Waterfall","Inspired by Sherman Falls, Hamilton","https://danaswa
 $('songs').innerHTML=songs.map(([t,d,u])=>`<li><a href="${esc(u)}">${esc(t)}<span>${esc(d)}</span></a></li>`).join('');
 const listen=[["SoundCloud","https://soundcloud.com/dana_and_monsters"],["YouTube","https://www.youtube.com/@dana.and.monsters"],["Spotify","https://open.spotify.com/artist/0JBfth1635evcQtRSR9KFK"],["Bandcamp","https://danaandthemonsters.bandcamp.com"]];
 $('listen').innerHTML=listen.map(([n,u])=>`<a class="btn" href="${esc(u)}">${esc(n)}</a>`).join('');
+const vids=[["sex4IHYHppw","No Love Left","Official music video, filmed at Sognsvann"],["7U-vXKDZKkA","No Love Left: Cybernetic Orchestra","A live-coded performance at McMaster University's LIVELab"]];
+$('vids').innerHTML=vids.map(([id,t,d])=>`<div class="vid"><div class="fr">${window.top!==window.self?`<a href="https://www.youtube.com/watch?v=${id}"><div style="text-align:center"><span>&#9654;</span>Watch on YouTube</div></a>`:`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(t)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+const pls=[["PLeQZz1dX1u1UifYwSP84z_nSHl-CwVxzo","Live at Popsenteret","Livestreamed concert video series"],["PLeQZz1dX1u1VdSyz-S3EYC75lPDMYzC6T","Performance videos","Live performances and sessions over the years"]];
+$('pls').innerHTML=pls.map(([id,t,d])=>`<a class="pl" href="https://www.youtube.com/playlist?list=${id}"><span class="ic">&#9654;</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="go" aria-hidden="true">&rarr;</span></a>`).join('');
 const sci=[["img/paper.jpg","Publication","How Live Music Moves Us","Head movement differences in audiences to live versus recorded music. Frontiers in Psychology, 2019.","https://www.frontiersin.org/articles/10.3389/fpsyg.2018.02682/full"],["img/lab.jpg","Feature","Rehabilitation Sciences Institute","A University of Toronto feature on Dana's graduate research.","http://www.glse.utoronto.ca/dana-swarbrick-rehabilitation-sciences-institute"],["img/guitar.jpg","Profile","Research and CV","PhD research at the University of Oslo. Full profile on LinkedIn.","https://www.linkedin.com/in/dana-swarbrick/"]];
 $('sci').innerHTML=sci.map(([i,k,t,d,u])=>`<a class="card" href="${esc(u)}"><img src="${esc(i)}" alt="" loading="lazy"><div class="t"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a>`).join('');
 const proj=[["img/climb1.jpg","Climbing","On the rock","Bouldering and sport climbing around Oslo, Lofoten and beyond.","https://www.instagram.com/dana.and.monsters/"],["img/climb2.jpg","Blog","Creativity and Climbing","How nature keeps turning into songs.","https://danaswarbrick.com/creativity-and-climbing/"],["img/skyline.jpg","Blog","RITPART recap","Notes from an international research collaboration across Oslo, Berkeley, Toyohashi and McGill.","https://danaswarbrick.com/ritpart-recap-pt-1/"]];
