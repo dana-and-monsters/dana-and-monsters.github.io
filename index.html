@@ -214,7 +214,7 @@ dialog .x{top:12px;right:12px}dialog .nv{top:50%;transform:translateY(-50%)}dial
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const songs=[["Waterfall","Inspired by Sherman Falls, Hamilton","https://danaswarbrick.com/music/waterfall/"],["Take Me Back to the Forest","Inspired by a west coast bike tour","https://danaswarbrick.com/music/take-me-back-to-the-forest/"],["Touch the Sky","On Spotify","https://open.spotify.com/track/2pDHUKlUPTuKwnxmk4q5Nx?si=0a7b6d64e41b4073"],["Melt Into Me","With Cozy Recordings","https://soundcloud.com/cozy-recordings/dana-the-monsters-under-her-bed-melt-into-me"]];
+const songs=[["Touch the Sky","On Spotify","https://open.spotify.com/track/2pDHUKlUPTuKwnxmk4q5Nx?si=0a7b6d64e41b4073"],["Melt Into Me","With Cozy Recordings","https://soundcloud.com/cozy-recordings/dana-the-monsters-under-her-bed-melt-into-me"]];
 $('songs').innerHTML=songs.map(([t,d,u])=>`<li><a href="${esc(u)}">${esc(t)}<span>${esc(d)}</span></a></li>`).join('');
 const listen=[["SoundCloud","https://soundcloud.com/dana_and_monsters"],["YouTube","https://www.youtube.com/@dana.and.monsters"],["Spotify","https://open.spotify.com/artist/0JBfth1635evcQtRSR9KFK"],["Bandcamp","https://danaandthemonsters.bandcamp.com"]];
 $('listen').innerHTML=listen.map(([n,u])=>`<a class="btn" href="${esc(u)}">${esc(n)}</a>`).join('');
